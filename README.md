@@ -14,7 +14,7 @@ To overcome these challenges, we introduce a **Two-Stage Physics-Informed Artifi
 1. **Stage 1 (Physics-Informed Autoencoder - PIA)**: Employs a self-supervised neural encoder paired with an exact bi-exponential IVIM physics decoder ($S(b) = (1-f)e^{-b D_t} + f e^{-b D^*}$) and bounded activation functions ($\text{mean} \pm \Delta \cdot \tanh(\cdot)$), guaranteeing parameter estimates stay within biophysical bounds without requiring ground-truth labels during initial training. We benchmark both multi-layer perceptron (MLP-PIA) and convolutional (CNN-PIA) encoders.
 2. **Stage 2 (Spatial U-Net Refiner)**: A multi-scale residual U-Net (3.49M parameters) that operates across all Stage 1 output parameter maps simultaneously, exploiting spatial coherence to eliminate salt-and-pepper noise artifacts and applying tumor-weighted supervised loss to preserve sharp malignant lesion boundaries.
 
-Evaluated on 400 held-out test patient datasets derived from the VICTRE (Virtual Imaging Clinical Trials for Regulatory Evaluation) digital breast phantom platform across 12 noise levels ($\text{SNR} = 4$ to $\text{SNR} = 100$):
+Evaluated on 200 held-out test patient datasets (cases 801–1000) derived from the VICTRE (Virtual Imaging Clinical Trials for Regulatory Evaluation) digital breast phantom platform (1000 total cases: 600 train / 200 validation / 200 test) across 12 noise levels ($\text{SNR} = 4$ to $\text{SNR} = 100$):
 - **Computational Speed**: The proposed pipeline achieves an inference latency of **29 milliseconds per slice on GPU** compared to **187.3 seconds for NLLS fitting**—a **6,431× speedup**, enabling real-time quantitative mapping directly on MRI console workstations.
 - **Noise Stability**: Under severe noise conditions ($\text{SNR} = 10$), our CNN-PIA + Refiner maintains a total relative root mean square error ($\text{rRMSE}$) of **0.28**, whereas NLLS fitting diverges catastrophically with an $\text{rRMSE}$ exceeding **9.4** (a **33.5× improvement** in estimation stability).
 
@@ -42,7 +42,7 @@ Evaluated on 400 held-out test patient datasets derived from the VICTRE (Virtual
 │   ├── NLLS_solution.py     Voxel-wise NLLS baseline evaluation script
 │   └── method1.py           Supervised baseline training script
 │
-├── data/                    VICTRE digital breast phantom dataset (400 cases, 0001–0400)
+├── data/                    VICTRE digital breast phantom dataset (1000 cases, 0001–1000; 600 train / 200 val / 200 test)
 │   └── XXXX_*.npy           Per-patient DWIs, k-space noise, tissue masks, & ground truth
 │
 ├── checkpoints/             Pre-trained model weights (.pt files)

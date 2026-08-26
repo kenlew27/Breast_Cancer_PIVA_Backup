@@ -14,10 +14,10 @@ This codebase implements a physics-informed deep learning framework for non-inva
    Stage 2 (`src/PIA.py`, class `UNetRefiner`) ingests all three Stage 1 parameter maps simultaneously into a 3.49M-parameter residual U-Net architecture. It leverages multi-scale 2D spatial context across neighboring voxels to remove salt-and-pepper noise artifacts and applies tumor-weighted supervision to preserve sharp boundaries around microvascular breast malignancies.
 
 4. **Voxel-Wise NLLS Optimization Baseline**:
-   The module `src/NLLS_solution.py` implements a parallelized CPU non-linear least squares (`scipy.optimize.curve_fit` with Truncated Newton Bounds) baseline. It evaluates classical optimization across 400 patient cases, providing empirical comparison metrics for speed, parameter variance, and convergence failures under noise.
+   The module `src/NLLS_solution.py` implements a parallelized CPU non-linear least squares (`scipy.optimize.curve_fit` with Truncated Newton Bounds) baseline. It evaluates classical optimization across test patient cases with physiologically bounded parameters ($D^* \leq 0.1\text{ mm}^2/\text{s}$), providing empirical comparison metrics for speed, parameter variance, and convergence failures under noise.
 
 5. **VICTRE Digital Breast Phantom Dataset Handling**:
-   The dataset loading pipeline (`src/utils.py`, `data/`) processes 400 synthetic patient cases ($200 \times 200$ resolution slices) generated via the FDA VICTRE platform. Files include complex k-space noisy signals (`XXXX_NoisyDWIk.npy`), clean ground-truth signals (`XXXX_gtDWIs.npy`), ground-truth parameter maps (`XXXX_IVIMParam.npy`), and tissue segmentation masks (`XXXX_TissueType.npy`).
+   The dataset loading pipeline (`src/utils.py`, `data/`) processes 1000 synthetic patient cases ($200 \times 200$ resolution slices) generated via the FDA VICTRE platform, split into 600 training / 200 validation / 200 held-out test cases. Files include complex k-space noisy signals (`XXXX_NoisyDWIk.npy`), clean ground-truth signals (`XXXX_gtDWIs.npy`), ground-truth parameter maps (`XXXX_IVIMParam.npy`), and tissue segmentation masks (`XXXX_TissueType.npy`).
 
 6. **Automated CPU vs. GPU Speed Benchmarking**:
    The benchmarking module (`figures/benchmark_inference.py`) evaluates execution time across CPU and GPU hardware, recording slice-level latency metrics in `results/inference_timing.json`. It demonstrates a 6,431× speedup (29 ms per slice on GPU vs. 187.3 seconds for CPU NLLS fitting).
